@@ -1,0 +1,8 @@
+stage,tag,run_id,arch,layers,parameters,activation,optimizer,lr,weight_decay,batch_size,dropout_rate,label_smoothing,lr_schedule,best_val_epoch,stopped_epoch,best_val_acc,best_val_loss,train_acc_at_best,overfit_gap_pct,final_val_acc,final_val_loss,total_time_sec
+regularization,baseline d=0.2 wd=0.01,reg_base_d02_wd1e2_cos,baseline,784-256-128-10,235146,gelu,AdamW,0.0001,0.01,64,0.2,0.0,cosine,35,35,90.16,0.275,92.14,1.98,90.16,0.275,210.1
+regularization,baseline d=0.3 wd=0.01,reg_base_d03_wd1e2_cos,baseline,784-256-128-10,235146,gelu,AdamW,0.0001,0.01,64,0.3,0.0,cosine,28,35,89.89,0.2805,90.49,0.6,89.7,0.2796,204.5
+regularization,deep d=0.2 wd=0.01,reg_deep_d02_wd1e2_cos,deep,784-512-256-128-10,567434,gelu,AdamW,0.0001,0.01,64,0.2,0.0,cosine,24,31,90.77,0.2747,93.54,2.77,90.71,0.2751,475.3
+regularization,deep d=0.3 wd=0.01,reg_deep_d03_wd1e2_cos,deep,784-512-256-128-10,567434,gelu,AdamW,0.0001,0.01,64,0.3,0.0,cosine,28,35,90.31,0.2714,91.85,1.53,90.26,0.271,529.5
+regularization,deep d=0.2 wd=0.05,reg_deep_d02_wd5e2_cos,deep,784-512-256-128-10,567434,gelu,AdamW,0.0001,0.05,64,0.2,0.0,cosine,24,31,90.82,0.2733,93.56,2.74,90.64,0.2732,584.0
+ablation,ablation_ls=0.05,reg_best_ls005,deep,784-512-256-128-10,567434,gelu,AdamW,0.0001,0.05,64,0.2,0.05,cosine,32,35,90.91,0.2885,94.56,3.65,90.86,0.2887,733.6
+ablation,ablation_const_lr,reg_best_const_lr,deep,784-512-256-128-10,567434,gelu,AdamW,0.0001,0.05,64,0.2,0.0,constant,22,29,90.86,0.2749,93.75,2.89,90.58,0.2975,594.3

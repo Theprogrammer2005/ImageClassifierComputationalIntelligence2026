@@ -1,0 +1,5 @@
+stage,tag,run_id,arch,layers,parameters,activation,optimizer,lr,weight_decay,batch_size,dropout_rate,label_smoothing,lr_schedule,best_val_epoch,stopped_epoch,best_val_acc,best_val_loss,train_acc_at_best,overfit_gap_pct,final_val_acc,final_val_loss,total_time_sec
+activations,relu,baseline_medium,baseline,784-256-128-10,235146,relu,Adam,0.0001,0.0,64,0.0,0.0,constant,20,20,90.0,0.3007,95.74,5.74,90.0,0.3007,143.6
+activations,leaky_relu,act_leaky_relu,baseline,784-256-128-10,235146,leaky_relu,Adam,0.0001,0.0,64,0.0,0.0,constant,20,20,90.1,0.2996,95.78,5.68,90.1,0.2996,140.9
+activations,tanh,act_tanh,baseline,784-256-128-10,235146,tanh,Adam,0.0001,0.0,64,0.0,0.0,constant,17,20,89.98,0.2905,94.36,4.39,89.92,0.2969,170.4
+activations,gelu,act_gelu,baseline,784-256-128-10,235146,gelu,Adam,0.0001,0.0,64,0.0,0.0,constant,19,20,90.28,0.2987,95.73,5.45,90.16,0.3001,162.9

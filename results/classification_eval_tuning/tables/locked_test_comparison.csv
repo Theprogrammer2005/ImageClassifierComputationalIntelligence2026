@@ -1,0 +1,5 @@
+run_id,layers,parameters,activation,optimizer,lr,weight_decay,batch_size,dropout_rate,label_smoothing,lr_schedule,best_val_epoch,val_acc_pct,val_loss,test_acc_pct,test_loss,macro_precision,macro_recall,macro_f1,weighted_precision,weighted_recall,weighted_f1,train_test_gap_pct,total_time_sec
+baseline_small,784-128-10,101770,relu,Adam,0.0001,0.0,64,0.0,0.0,constant,19,89.34,0.3017,87.98,0.3438,0.8797,0.8798,0.8795,0.8797,0.8798,0.8795,4.06,69.7
+baseline_medium,784-256-128-10,235146,relu,Adam,0.0001,0.0,64,0.0,0.0,constant,20,90.0,0.3007,88.63,0.3478,0.8871,0.8863,0.8866,0.8871,0.8863,0.8866,7.11,143.6
+baseline_deep,784-512-256-128-10,567434,relu,Adam,0.0001,0.0,64,0.0,0.0,constant,17,90.21,0.3458,88.65,0.4095,0.8869,0.8865,0.8859,0.8869,0.8865,0.8859,9.02,298.3
+reg_best_ls005,784-512-256-128-10,567434,gelu,AdamW,0.0001,0.05,64,0.2,0.05,cosine,32,90.91,0.2885,89.69,0.3248,0.8968,0.8969,0.8967,0.8968,0.8969,0.8967,4.87,733.6

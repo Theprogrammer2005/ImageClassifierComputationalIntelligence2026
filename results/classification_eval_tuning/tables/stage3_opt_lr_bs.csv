@@ -1,0 +1,10 @@
+stage,tag,run_id,arch,layers,parameters,activation,optimizer,lr,weight_decay,batch_size,dropout_rate,label_smoothing,lr_schedule,best_val_epoch,stopped_epoch,best_val_acc,best_val_loss,train_acc_at_best,overfit_gap_pct,final_val_acc,final_val_loss,total_time_sec
+opt_lr_sweep,lr=0.0001,act_gelu,baseline,784-256-128-10,235146,gelu,Adam,0.0001,0.0,64,0.0,0.0,constant,19,20,90.28,0.2987,95.73,5.45,90.16,0.3001,162.9
+opt_lr_sweep,lr=0.0003,opt_adam_lr3e-4_bs64,baseline,784-256-128-10,235146,gelu,Adam,0.0003,0.0,64,0.0,0.0,constant,14,20,90.13,0.3259,97.09,6.96,89.79,0.3893,206.2
+opt_lr_sweep,lr=0.0005,opt_adam_lr5e-4_bs64,baseline,784-256-128-10,235146,gelu,Adam,0.0005,0.0,64,0.0,0.0,constant,17,20,90.24,0.4094,97.75,7.51,90.08,0.4588,190.5
+opt_lr_sweep,lr=0.001,opt_adam_lr1e-3_bs64,baseline,784-256-128-10,235146,gelu,Adam,0.001,0.0,64,0.0,0.0,constant,13,20,90.2,0.3744,95.51,5.31,90.08,0.5093,124.6
+batch_size_sweep,bs=32,opt_adam_lr1e-4_bs32,baseline,784-256-128-10,235146,gelu,Adam,0.0001,0.0,32,0.0,0.0,constant,17,20,90.23,0.3098,96.33,6.09,90.2,0.3254,301.6
+batch_size_sweep,bs=64,act_gelu,baseline,784-256-128-10,235146,gelu,Adam,0.0001,0.0,64,0.0,0.0,constant,19,20,90.28,0.2987,95.73,5.45,90.16,0.3001,162.9
+batch_size_sweep,bs=128,opt_adam_lr1e-4_bs128,baseline,784-256-128-10,235146,gelu,Adam,0.0001,0.0,128,0.0,0.0,constant,20,20,90.02,0.2904,94.77,4.75,90.02,0.2904,75.2
+optimizer_cmp,Adam,act_gelu,baseline,784-256-128-10,235146,gelu,Adam,0.0001,0.0,64,0.0,0.0,constant,19,20,90.28,0.2987,95.73,5.45,90.16,0.3001,162.9
+optimizer_cmp,AdamW(wd=0.01),opt_adamw_wd1e-2_lr1e-4_bs64,baseline,784-256-128-10,235146,gelu,AdamW,0.0001,0.01,64,0.0,0.0,constant,19,20,90.26,0.2974,95.64,5.39,90.19,0.2986,116.7

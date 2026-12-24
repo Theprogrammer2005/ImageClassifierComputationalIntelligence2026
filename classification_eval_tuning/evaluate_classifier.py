@@ -205,7 +205,7 @@ def _plot_stage3_4_ablations(state: Dict[str, Any], out_path: Path) -> None:
         ax_l.set(title="Stage 4: Regularization (Val Acc vs. Overfit Gap)", ylabel="Best Val Accuracy (%)")
         ax_r.set_ylabel("Overfit Gap (pct pts)")
         ax_l.set_ylim(max(0, min(val_accs) - 2.0), min(100, max(val_accs) + 1.5))
-        ax_r.set_ylim(min(0, min(gaps) - 1.0), max(2.0, max(gaps) + 2.0))
+        ax_r.set_ylim(0.0, max(2.0, max(gaps) + 1.8))
         handles = [b1, b2]
         ax_l.legend(handles, ["Best Val Acc (%)", "Train-Val Gap (pct pts)"], loc="upper right", fontsize=8)
 
@@ -213,8 +213,12 @@ def _plot_stage3_4_ablations(state: Dict[str, Any], out_path: Path) -> None:
     champ_primary_id = state.get("selections", {}).get("best_primary_reg_run_id")
     ab_rows = [r for r in s4 if r["run_id"] == champ_primary_id or r["stage"] == "ablation"]
     if ab_rows:
+        pretty_map = {
+            "ablation_ls=0.05": "Label Smooth\n(Cosine, LS=0.05)",
+            "ablation_const_lr": "Constant LR\n(No Cosine, LS=0)",
+        }
         labels = [
-            "Best Primary\n(Cosine, LS=0)" if r["run_id"] == champ_primary_id else r["tag"].replace("_", "\n")
+            "Best Primary\n(Cosine, LS=0)" if r["run_id"] == champ_primary_id else pretty_map.get(r["tag"], r["tag"].replace("_", "\n"))
             for r in ab_rows
         ]
         vals = [float(r["best_val_acc"]) for r in ab_rows]
@@ -303,10 +307,10 @@ def _plot_per_class_metrics(per_class: Dict[str, np.ndarray], out_path: Path, ti
     ax.set_xticks(x)
     ax.set_xticklabels(CLASS_NAMES, rotation=28, ha="right", fontsize=9)
     ax.set_ylabel("Score (%)")
-    ax.set_ylim(max(0.0, min(per_class["f1"].min(), per_class["recall"].min(), per_class["precision"].min()) * 100.0 - 8.0), 102.0)
+    ax.set_ylim(max(0.0, min(per_class["f1"].min(), per_class["recall"].min(), per_class["precision"].min()) * 100.0 - 8.0), 107.0)
     ax.set_title(f"Per-Class Precision, Recall & F1-score (Locked Test Set) — {title_suffix}", fontsize=12, fontweight="bold")
     ax.grid(axis="y", alpha=0.3)
-    ax.legend(loc="lower right", fontsize=9.5)
+    ax.legend(loc="upper center", ncol=3, fontsize=9.5, frameon=True)
     fig.tight_layout()
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

@@ -1,0 +1,11 @@
+rank,true_class,predicted_class,count,pct_of_all_errors
+1,Shirt,T-shirt/top,115,11.15
+2,T-shirt/top,Shirt,105,10.18
+3,Pullover,Coat,95,9.21
+4,Shirt,Pullover,79,7.66
+5,Coat,Pullover,73,7.08
+6,Shirt,Coat,67,6.5
+7,Coat,Shirt,55,5.33
+8,Pullover,Shirt,49,4.75
+9,Shirt,Dress,30,2.91
+10,Coat,Dress,30,2.91

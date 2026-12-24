@@ -1,0 +1,4 @@
+name,layers,parameters,best_epoch,best_val_acc,best_val_loss,total_time_sec
+small,784-128-10,101770,19,89.28,0.3015,52.8
+baseline,784-256-128-10,235146,20,90.02,0.3012,161.7
+deep,784-512-256-128-10,567434,17,90.31,0.3415,307.2

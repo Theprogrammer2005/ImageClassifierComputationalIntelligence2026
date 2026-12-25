@@ -36,6 +36,26 @@ def load_data(splits_path=PROJECT_ROOT / "processed_data" / "fashion-mnist_split
         mean = data["mean"] if "mean" in data else None
         std = data["std"] if "std" in data else None
 
+    # Convert standardized splits back to [0, 1] to match VAE pipeline and sigmoid output
+    if mean is not None and std is not None:
+        mean_arr = np.asarray(mean, dtype=np.float64)
+        std_arr = np.asarray(std, dtype=np.float64)
+        x_train = np.clip(x_train * std_arr + mean_arr, 0.0, 1.0)
+        x_val = np.clip(x_val * std_arr + mean_arr, 0.0, 1.0)
+        x_test = np.clip(x_test * std_arr + mean_arr, 0.0, 1.0)
+        # Already in [0, 1], so downstream visualization should not denormalize again
+        mean, std = None, None
+    else:
+        x_train = np.clip(x_train, 0.0, 1.0)
+        x_val = np.clip(x_val, 0.0, 1.0)
+        x_test = np.clip(x_test, 0.0, 1.0)
+
+    print(
+        f"[load_data] [0,1] check -> train: ({x_train.min():.4f}, {x_train.max():.4f}), "
+        f"val: ({x_val.min():.4f}, {x_val.max():.4f}), "
+        f"test: ({x_test.min():.4f}, {x_test.max():.4f})"
+    )
+
     return x_train, x_val, x_test, y_test, mean, std
 
 
@@ -112,8 +132,8 @@ def main():
 
     # 3. Optional Denoising AE (Gaussian noise)
     print("\n=== Training Denoising Autoencoder (z=32, hidden=128) ===")
-    x_train_noisy = add_noise(x_train, noise_factor=0.3, seed=seed)
-    x_val_noisy = add_noise(x_val, noise_factor=0.3, seed=seed + 1)
+    x_train_noisy = np.clip(add_noise(x_train, noise_factor=0.3, seed=seed), 0.0, 1.0)
+    x_val_noisy = np.clip(add_noise(x_val, noise_factor=0.3, seed=seed + 1), 0.0, 1.0)
     model_denoise = Autoencoder(
         input_dim=x_train.shape[1],
         hidden_dim=128,

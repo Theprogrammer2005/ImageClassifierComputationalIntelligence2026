@@ -36,7 +36,10 @@ def plot_reconstructions(models_dict, x_samples, save_path, mean=None, std=None,
     if folder:
         os.makedirs(folder, exist_ok=True)
 
-    orig = denormalize_images(x_samples[:n_samples], mean=mean, std=std).reshape(n_samples, 28, 28)
+    # Samples and reconstructions are already in [0, 1]; avoid redundant denormalization
+    orig = np.clip(np.asarray(x_samples[:n_samples], dtype=np.float64), 0.0, 1.0).reshape(
+        n_samples, 28, 28
+    )
     rows = 1 + len(models_dict)
 
     fig, axes = plt.subplots(rows, n_samples, figsize=(n_samples * 1.8, rows * 1.9))
@@ -52,7 +55,9 @@ def plot_reconstructions(models_dict, x_samples, save_path, mean=None, std=None,
     # Subsequent rows: Reconstructions per model
     for row_idx, (name, model) in enumerate(models_dict.items(), start=1):
         recon = model.reconstruct(x_samples[:n_samples])
-        recon_imgs = denormalize_images(recon, mean=mean, std=std).reshape(n_samples, 28, 28)
+        recon_imgs = np.clip(np.asarray(recon, dtype=np.float64), 0.0, 1.0).reshape(
+            n_samples, 28, 28
+        )
         for col in range(n_samples):
             axes[row_idx, col].imshow(recon_imgs[col], cmap="gray")
             if col == 0:
